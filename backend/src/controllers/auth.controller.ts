@@ -24,9 +24,6 @@ export const signup = async (req: Request, res: Response) => {
 		const salt = await bcryptjs.genSalt(10);
 		const hashedPassword = await bcryptjs.hash(password, salt);
 
-		// https://avatar-placeholder.iran.liara.run/
-		const boyProfilePic = `https://avatar.iran.liara.run/public/boy?username=${username}`;
-		const girlProfilePic = `https://avatar.iran.liara.run/public/girl?username=${username}`;
 
 		const newUser = await prisma.user.create({
 			data: {
@@ -34,7 +31,7 @@ export const signup = async (req: Request, res: Response) => {
 				username,
 				password: hashedPassword,
 				gender,
-				profilePic: gender === "male" ? boyProfilePic : girlProfilePic,
+				profilePic: `https://api.dicebear.com/9.x/adventurer/svg?seed=${encodeURIComponent(username)}`,
 			},
 		});
 
